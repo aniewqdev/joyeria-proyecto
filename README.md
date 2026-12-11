@@ -24,3 +24,7 @@ https://github.com/aniewqdev/joyeria-proyecto.git
 
 ## Declaración de uso de IA
 Utilicé asistencia de IA como apoyo para estructurar el proyecto, resolver dudas de JavaScript, CSS, HTML, y revisar errores. Probé cada funcionalidad en el navegador, ajusté los datos del catálogo y las imágenes, y revisé el funcionamiento de la aplicación.
+
+Qué pregunté: Consulté cómo organizar la estructura general de archivos y vistas de la aplicación, y pedí apoyo y sugerencias para partes específicas de la lógica en JavaScript (manejo de eventos con `addEventListener`, carga de datos con `fetch`, combinación del catálogo base con `localStorage`, validaciones de formularios y reglas de stock y ofertas en el carrito).
+Qué se generó como apoyo: Sugerencias de organización de carpetas (`index.html`, `css/styles.css`, `js/app.js`, `data/productos.json`, `img/`) y fragmentos de referencia para funciones específicas de JavaScript.
+Qué hice y ajusté: Construí el diseño, definí la identidad visual y el catálogo completo de Joyería Darling (productos, descripciones, precios en colones, colecciones e imágenes), integré y probé cada vista en el servidor local, corregí errores en consola y verifiqué el funcionamiento completo de la aplicación para poder explicarla y modificarla en vivo.
