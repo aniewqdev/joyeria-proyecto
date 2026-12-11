@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joyería Darling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#inicio" class="brand" data-vista="inicio">Joyería Darling</a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <button type="button" class="nav-btn" data-vista="inicio">Inicio</button>
+                <button type="button" class="nav-btn" data-vista="catalogo">Catálogo</button>
+                <button type="button" class="nav-btn" data-vista="admin">Admin</button>
+                <button type="button" class="nav-btn cart-btn" data-vista="carrito">
+                    Carrito (<span id="contador-carrito">0</span>)
+                </button>
+            </nav>
+
+            <div class="client-bar">
+                <label for="selector-cliente" class="sr-only">Cliente activo</label>
+                <select id="selector-cliente" aria-label="Seleccionar cliente activo">
+                    <option value="">Sin cliente activo</option>
+                </select>
+                <button type="button" id="btn-gestionar-clientes" class="btn-secondary">
+                    Clientes
+                </button>
+            </div>
+        </div>
+
+        <div id="panel-clientes" class="client-panel oculto">
+            <form id="form-cliente" novalidate>
+                <label for="input-nombre-cliente">Nombre del cliente (3 a 30 caracteres)</label>
+                <input type="text" id="input-nombre-cliente" name="nombreCliente" />
+                <small class="error-msg" id="error-nombre-cliente"></small>
+                <div class="client-actions">
+                    <button type="submit" id="btn-guardar-cliente" class="btn-primary">Crear cliente</button>
+                    <button type="button" id="btn-renombrar-cliente" class="btn-secondary">Renombrar activo</button>
+                    <button type="button" id="btn-eliminar-cliente" class="btn-danger">Eliminar activo</button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="estado-global" class="estado-global oculto" role="status" aria-live="polite"></div>
+
+        <section id="vista-inicio" class="vista">
+            <div class="hero">
+                <article class="hero-content">
+                    <p class="eyebrow">Alta joyería &amp; piezas atemporales</p>
+                    <h1>Elegancia que acompaña cada momento</h1>
+                    <p class="hero-text">
+                        Descubre creaciones seleccionadas con acabados precisos, piedras luminosas y envíos locales.
+                    </p>
+                    <button type="button" class="btn-primary" id="btn-ir-catalogo" data-vista="catalogo">
+                        Explorar catálogo
+                    </button>
+                </article>
+            </div>
+
+            <section class="bloque" aria-labelledby="titulo-destacados">
+                <div class="bloque-header">
+                    <h2 id="titulo-destacados">Productos destacados</h2>
+                </div>
+                <div id="grid-destacados" class="cards-grid"></div>
+            </section>
+
+            <section class="bloque" aria-labelledby="titulo-colecciones">
+                <div class="bloque-header">
+                    <h2 id="titulo-colecciones">Colecciones</h2>
+                </div>
+                <div id="lista-colecciones" class="collections-grid"></div>
+            </section>
+        </section>
+
+        <section id="vista-catalogo" class="vista oculto">
+            <div class="bloque-header">
+                <h2>Catálogo</h2>
+            </div>
+
+            <div class="filtros-bar" aria-label="Filtros del catálogo">
+                <div class="filtro-grupo">
+                    <label for="filtro-coleccion">Colección</label>
+                    <select id="filtro-coleccion">
+                        <option value="todas">Todas</option>
+                    </select>
+                </div>
+
+                <label class="filtro-check">
+                    <input type="checkbox" id="filtro-oferta" />
+                    <span>Solo en oferta</span>
+                </label>
+
+                <label class="filtro-check">
+                    <input type="checkbox" id="filtro-stock" />
+                    <span>Solo con stock</span>
+                </label>
+
+                <button type="button" id="btn-limpiar-filtros" class="btn-secondary">Limpiar filtros</button>
+            </div>
+
+            <div id="grid-catalogo" class="cards-grid"></div>
+        </section>
+
+        <section id="vista-detalle" class="vista oculto">
+            <button type="button" class="btn-secondary" id="btn-volver-catalogo" data-vista="catalogo">
+                Volver al catálogo
+            </button>
+
+            <article id="detalle-producto" class="detalle-layout"></article>
+
+            <section class="bloque" aria-labelledby="titulo-relacionados">
+                <div class="bloque-header">
+                    <h2 id="titulo-relacionados">También te puede gustar</h2>
+                </div>
+                <div id="grid-relacionados" class="cards-grid"></div>
+            </section>
+        </section>
+
+        <section id="vista-carrito" class="vista oculto">
+            <div class="bloque-header">
+                <h2>Carrito de compras</h2>
+            </div>
+
+            <div id="aviso-carrito" class="aviso-box oculto"></div>
+
+            <div id="contenido-carrito" class="carrito-layout">
+                <div id="lista-carrito" class="carrito-items"></div>
+
+                <aside class="carrito-resumen" aria-label="Resumen del pedido">
+                    <h3>Resumen</h3>
+                    <p>Subtotal: <strong id="resumen-subtotal">₡0</strong></p>
+                    <p>Ahorro por ofertas: <strong id="resumen-ahorro">₡0</strong></p>
+                    <p class="total-linea">Total: <strong id="resumen-total">₡0</strong></p>
+                    <button type="button" id="btn-pagar" class="btn-primary">Pagar</button>
+                    <div id="confirmacion-pedido" class="confirmacion-box oculto"></div>
+                </aside>
+            </div>
+
+            <section class="bloque" aria-labelledby="titulo-historial">
+                <div class="bloque-header">
+                    <h2 id="titulo-historial">Historial de pedidos</h2>
+                </div>
+                <div id="historial-pedidos" class="historial-lista"></div>
+            </section>
+        </section>
+
+
+        <section id="vista-admin" class="vista oculto">
+            <div class="bloque-header">
+                <h2>Panel de administración</h2>
+            </div>
+
+            <form id="form-producto" class="admin-form" novalidate>
+                <h3>Agregar nuevo producto</h3>
+
+                <div class="campo">
+                    <label for="prod-nombre">Nombre</label>
+                    <input type="text" id="prod-nombre" name="nombre" />
+                    <small class="error-msg" id="error-prod-nombre"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="prod-precio">Precio (₡)</label>
+                    <input type="number" id="prod-precio" name="precio" min="1" step="1" />
+                    <small class="error-msg" id="error-prod-precio"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="prod-oferta">Precio de oferta (₡, opcional)</label>
+                    <input type="number" id="prod-oferta" name="precioOferta" min="1" step="1" />
+                    <small class="error-msg" id="error-prod-oferta"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="prod-stock">Stock (unidades)</label>
+                    <input type="number" id="prod-stock" name="stock" min="0" step="1" />
+                    <small class="error-msg" id="error-prod-stock"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="prod-coleccion">Colección</label>
+                    <select id="prod-coleccion" name="coleccion">
+                        <option value="">Selecciona una colección</option>
+                        <option value="Cristal y Luz">Cristal y Luz</option>
+                        <option value="Corazón y Lazo">Corazón y Lazo</option>
+                        <option value="Alta Fantasía">Alta Fantasía</option>
+                    </select>
+                    <small class="error-msg" id="error-prod-coleccion"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="prod-imagen">Ruta de imagen</label>
+                    <input type="text" id="prod-imagen" name="imagen" placeholder="img/nombre-joya.jpg" />
+                    <small class="error-msg" id="error-prod-imagen"></small>
+                </div>
+
+                <div class="campo campo-ancho">
+                    <label for="prod-descripcion">Descripción</label>
+                    <textarea id="prod-descripcion" name="descripcion" rows="2"></textarea>
+                    <small class="error-msg" id="error-prod-descripcion"></small>
+                </div>
+
+                <div class="campo campo-ancho">
+                    <button type="submit" class="btn-primary">Agregar producto</button>
+                </div>
+            </form>
+
+            <div class="bloque">
+                <h3>Productos registrados</h3>
+                <div class="tabla-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Colección</th>
+                                <th>Precio (₡)</th>
+                                <th>Oferta (₡)</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-admin-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Joyería Darling — Proyecto Final de Desarrollo Web</p>
+    </footer>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

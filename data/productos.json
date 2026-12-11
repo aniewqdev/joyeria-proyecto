@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "nombre": "Anillo Aurora Rosada",
+        "precio": 68000,
+        "precioOferta": 54000,
+        "stock": 5,
+        "coleccion": "Cristal y Luz",
+        "imagen": "img/anillo-aurora-rosada.jpg",
+        "descripcion": "Banda continua de cristales rosados rectangulares engastados en montura de tono oro rosa."
+    },
+    {
+        "id": 2,
+        "nombre": "Anillo Contraste Triada",
+        "precio": 76000,
+        "precioOferta": null,
+        "stock": 6,
+        "coleccion": "Cristal y Luz",
+        "imagen": "img/anillo-contraste-triada.jpg",
+        "descripcion": "Banda con cristales triangulares transparentes alternados con piedras negras en acabado tono rodio."
+    },
+    {
+        "id": 3,
+        "nombre": "Anillo Solitario Trébol",
+        "precio": 62000,
+        "precioOferta": 49000,
+        "stock": 4,
+        "coleccion": "Cristal y Luz",
+        "imagen": "img/anillo-solitario-trebol.jpg",
+        "descripcion": "Sortija solitaria de brazo liso plateado con cristal transparente de corte triangular en engaste de tres puntas."
+    },
+    {
+        "id": 4,
+        "nombre": "Anillo Eternidad Esmeralda",
+        "precio": 94000,
+        "precioOferta": null,
+        "stock": 0,
+        "coleccion": "Cristal y Luz",
+        "imagen": "img/anillo-eternidad-esmeralda.jpg",
+        "descripcion": "Anillo de banda ancha con cristales transparentes de talla esmeralda rodeados de microcristales en tono plateado."
+    },
+    {
+        "id": 5,
+        "nombre": "Anillo Lazo Gota de Rocío",
+        "precio": 83000,
+        "precioOferta": 67000,
+        "stock": 4,
+        "coleccion": "Corazón y Lazo",
+        "imagen": "img/anillo-lazo-gota.jpg",
+        "descripcion": "Sortija en tono rodio coronada por un lazo de cristales transparentes con colgante de cristal en corte pera."
+    },
+    {
+        "id": 6,
+        "nombre": "Anillo Candado Rosa",
+        "precio": 88000,
+        "precioOferta": null,
+        "stock": 5,
+        "coleccion": "Corazón y Lazo",
+        "imagen": "img/anillo-candado-rosa.jpg",
+        "descripcion": "Banda con pavé de cristales blancos y dije de candado dorado con cristal central rosa en corte de corazón."
+    },
+    {
+        "id": 7,
+        "nombre": "Anillo Corazón Rubí",
+        "precio": 79000,
+        "precioOferta": 63000,
+        "stock": 3,
+        "coleccion": "Corazón y Lazo",
+        "imagen": "img/anillo-corazon-rubi.jpg",
+        "descripcion": "Sortija en baño de rodio con cristales blancos redondos y cristal central rojo intenso en talla de corazón."
+    },
+    {
+        "id": 8,
+        "nombre": "Anillo Halo Corazón Blanco",
+        "precio": 85000,
+        "precioOferta": null,
+        "stock": 6,
+        "coleccion": "Corazón y Lazo",
+        "imagen": "img/anillo-halo-corazon.jpg",
+        "descripcion": "Anillo con cristal central blanco en corte de corazón rodeado por halo y hombros de cristales en tono plateado."
+    },
+    {
+        "id": 9,
+        "nombre": "Anillo Prisma de Rodio",
+        "precio": 92000,
+        "precioOferta": 74000,
+        "stock": 5,
+        "coleccion": "Alta Fantasía",
+        "imagen": "img/anillo-prisma-rodio.jpg",
+        "descripcion": "Anillo en baño de rodio con cristales multicolores de tallas mixtas en tonos verde, rosa, amarillo y celeste."
+    },
+    {
+        "id": 10,
+        "nombre": "Anillo Libélula Lilas y Ámbar",
+        "precio": 96000,
+        "precioOferta": null,
+        "stock": 4,
+        "coleccion": "Alta Fantasía",
+        "imagen": "img/anillo-libelula-lila.jpg",
+        "descripcion": "Anillo con motivo de libélula en cristales lila y amarillo corte marquesa, perla blanca y banda con cristales en tono rodio."
+    },
+    {
+        "id": 11,
+        "nombre": "Anillo Jardín de Flores Doradas",
+        "precio": 108000,
+        "precioOferta": 86000,
+        "stock": 0,
+        "coleccion": "Alta Fantasía",
+        "imagen": "img/anillo-jardin-floral.jpg",
+        "descripcion": "Diseño floral en baño dorado con cristales multicolor en tonos rosa, lila, verde y azul celeste."
+    },
+    {
+        "id": 12,
+        "nombre": "Anillo Destello Multicolor",
+        "precio": 95000,
+        "precioOferta": null,
+        "stock": 3,
+        "coleccion": "Alta Fantasía",
+        "imagen": "img/anillo-prisma-rodio.jpg",
+        "descripcion": "Sortija luminosa en baño de rodio con combinación de gemas en distintos cortes y colores vibrantes."
+    }
+]
